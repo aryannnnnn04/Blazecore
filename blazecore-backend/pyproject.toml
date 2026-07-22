@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "blazecore-backend"
+version = "0.1.0"
+description = "A backend service for BlazeCore using FastAPI"
+authors = ["Your Name <youremail@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+fastapi = "^0.75.0"
+uvicorn = "^0.17.0"
+pydantic = "^1.9.0"
+firebase-admin = "^5.2.0"
+python-dotenv = "^0.19.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

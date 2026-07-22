@@ -1,0 +1,10 @@
+FastAPI
+uvicorn
+pydantic
+firebase-admin
+python-dotenv
+google-genai
+scikit-learn
+pandas
+numpy
+joblib
