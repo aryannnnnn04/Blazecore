@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+serviceAccountKey.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Node
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Legacy duplicate folder (has its own git history)
+Blazecore/
+
+# OS
+.DS_Store
+Thumbs.db

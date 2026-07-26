@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+firebase-admin
+python-dotenv
+# New unified Google GenAI SDK (provides genai.Client used in agent.py).
+# NOT the legacy `google-generativeai` package.
+google-genai
+fpdf2
+scikit-learn
+pandas
+numpy
+joblib
