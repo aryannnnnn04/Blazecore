@@ -68,7 +68,7 @@ export default function PDFExportScreen() {
     try {
       const safeName = projectData.name.replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'Project_Estimate';
       await downloadPdf(
-        'http://127.0.0.1:8000/generate_pdf',
+        'https://blazecore-api.vercel.app/generate_pdf',
         {
           project_name: projectData.name,
           dimensions: {

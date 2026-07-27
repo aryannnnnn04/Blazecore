@@ -38,8 +38,8 @@ const SavedProjectsScreen = () => {
   const fetchProjects = async () => {
     setLoading(true);
     try {
-      console.log('🔵 Fetching projects from http://127.0.0.1:8000/projects/default_user');
-      const response = await fetch('http://127.0.0.1:8000/projects/default_user');
+      console.log('🔵 Fetching projects from https://blazecore-api.vercel.app/projects/default_user');
+      const response = await fetch('https://blazecore-api.vercel.app/projects/default_user');
       
       console.log('🟡 Response status:', response.status);
       const data = await response.json();
@@ -71,7 +71,7 @@ const SavedProjectsScreen = () => {
     const projectId = deleteTarget.id;
     try {
       console.log('🔵 Deleting project:', projectId);
-      const response = await fetch(`http://127.0.0.1:8000/projects/default_user/${projectId}`, {
+      const response = await fetch(`https://blazecore-api.vercel.app/projects/default_user/${projectId}`, {
         method: 'DELETE',
       });
 

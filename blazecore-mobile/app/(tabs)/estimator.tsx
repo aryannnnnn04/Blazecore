@@ -60,7 +60,7 @@ const CostEstimatorScreen = () => {
       await new Promise(resolve => setTimeout(resolve, 500));
       setLoadingStage(2);
       
-      const response = await fetch('http://127.0.0.1:8000/estimate', {
+      const response = await fetch('https://blazecore-api.vercel.app/estimate', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -100,7 +100,7 @@ const CostEstimatorScreen = () => {
       }).start();
     } catch (error) {
       console.error('Error calculating estimate:', error);
-      Alert.alert('Error', 'Failed to calculate estimate. Make sure backend is running on http://127.0.0.1:8000');
+      Alert.alert('Error', 'Failed to calculate estimate. Make sure backend is running on https://blazecore-api.vercel.app');
     } finally {
       setLoading(false);
       setLoadingStage(0);
@@ -127,7 +127,7 @@ const CostEstimatorScreen = () => {
     });
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/save_project', {
+      const response = await fetch('https://blazecore-api.vercel.app/save_project', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -176,7 +176,7 @@ const CostEstimatorScreen = () => {
       console.log('📋 PDF Data - Project:', projectTitle, 'Cost:', totalCost);
 
       await downloadPdf(
-        'http://127.0.0.1:8000/generate_pdf',
+        'https://blazecore-api.vercel.app/generate_pdf',
         {
           project_name: projectTitle,
           dimensions: dimensions,
@@ -219,7 +219,7 @@ const CostEstimatorScreen = () => {
     try {
       console.log('🟡 Insurance API - Sending request with cost:', totalCost);
       
-      const response = await fetch('http://127.0.0.1:8000/insurance', {
+      const response = await fetch('https://blazecore-api.vercel.app/insurance', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
