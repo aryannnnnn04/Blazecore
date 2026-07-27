@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '../../constants/theme';
+import { FadeInView } from '../../components/Animate';
 
 interface Task {
   id: string;
@@ -166,8 +167,9 @@ export default function TasksScreen() {
       <FlatList
         data={phaseGroups}
         keyExtractor={(item) => item.phase}
-        renderItem={({ item }) => (
-          <View key={item.phase} style={styles.phaseSection}>
+        renderItem={({ item, index }) => (
+          <FadeInView key={item.phase} delay={index * 80}>
+          <View style={styles.phaseSection}>
             <View style={styles.phaseHeader}>
               <MaterialCommunityIcons name={item.icon as any} size={24} color={Colors.accent} />
               <Text style={styles.phaseTitle}>{item.phase}</Text>
@@ -181,6 +183,7 @@ export default function TasksScreen() {
               <Text style={styles.emptyText}>No tasks yet</Text>
             )}
           </View>
+          </FadeInView>
         )}
         scrollEnabled={true}
         nestedScrollEnabled={true}

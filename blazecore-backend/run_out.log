@@ -1,4 +1,0 @@
-INFO: Firebase Admin SDK initialized successfully.
-INFO:     127.0.0.1:59733 - "GET / HTTP/1.1" 200 OK
-✅ Retrieved 7 projects for user: default_user
-INFO:     127.0.0.1:55799 - "GET /projects/default_user HTTP/1.1" 200 OK

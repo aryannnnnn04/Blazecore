@@ -6,6 +6,7 @@ import SlideUpModal from '../components/SlideUpModal';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Colors } from '../../constants/theme';
+import { FadeInView, PressableScale } from '../../components/Animate';
 
 interface SavedProject {
   id: string;
@@ -100,7 +101,7 @@ const SavedProjectsScreen = () => {
     }
   };
 
-  const renderProjectCard = ({ item }: { item: SavedProject }) => {
+  const renderProjectCard = ({ item, index }: { item: SavedProject; index: number }) => {
     const floorArea = item.estimate_parameters.length * item.estimate_parameters.width;
     const isExpanded = expandedProjectId === item.id;
     
@@ -109,7 +110,8 @@ const SavedProjectsScreen = () => {
     };
     
     return (
-      <TouchableOpacity activeOpacity={0.8} onPress={toggleExpand}>
+      <FadeInView delay={Math.min(index, 6) * 70}>
+      <PressableScale scaleTo={0.98} onPress={toggleExpand}>
         <View style={[styles.projectCard, isExpanded && styles.projectCardExpanded]}>
           <View style={styles.projectHeader}>
             <View style={styles.projectInfo}>
@@ -182,11 +184,13 @@ const SavedProjectsScreen = () => {
             </View>
           </View>
         </View>
-      </TouchableOpacity>
+      </PressableScale>
+      </FadeInView>
     );
   };
 
   const renderEmptyState = () => (
+    <FadeInView>
     <View style={styles.emptyContainer}>
       <MaterialCommunityIcons name="folder-open-outline" size={64} color={Colors.textMuted} />
       <Text style={styles.emptyTitle}>No Saved Projects</Text>
@@ -194,10 +198,12 @@ const SavedProjectsScreen = () => {
         Create a new estimate in the Cost Estimator to save projects
       </Text>
     </View>
+    </FadeInView>
   );
 
   return (
     <View style={styles.container}>
+      <FadeInView distance={8}>
       <View style={styles.headerSection}>
         <Text style={styles.headerEyebrow}>YOUR WORKSPACE</Text>
         <View style={styles.headerTitleContainer}>
@@ -210,6 +216,7 @@ const SavedProjectsScreen = () => {
           View and manage all your construction estimates
         </Text>
       </View>
+      </FadeInView>
 
       {loading ? (
         <View style={styles.loaderContainer}>

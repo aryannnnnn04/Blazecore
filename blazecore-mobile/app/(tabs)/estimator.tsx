@@ -7,6 +7,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '../../constants/theme';
 import { downloadPdf } from '../../util/pdf';
+import { FadeInView } from '../../components/Animate';
 
 interface MaterialItem {
   quantity?: number;
@@ -386,6 +387,7 @@ const CostEstimatorScreen = () => {
     <View style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         {/* Header */}
+        <FadeInView distance={8}>
         <View style={styles.headerSection}>
           <Text style={styles.headerEyebrow}>SMART ESTIMATION</Text>
           <View style={styles.headerTitleContainer}>
@@ -398,8 +400,10 @@ const CostEstimatorScreen = () => {
             Enter your building dimensions to get an instant cost estimate
           </Text>
         </View>
+        </FadeInView>
 
         {/* Input Section */}
+        <FadeInView delay={120}>
         <View style={styles.inputSection}>
           <View style={styles.dimensionsCard}>
             <View style={styles.cardHeader}>
@@ -486,6 +490,7 @@ const CostEstimatorScreen = () => {
             </View>
           )}
         </View>
+        </FadeInView>
 
         {/* Loading State with Progress Indicator */}
         {loading && (

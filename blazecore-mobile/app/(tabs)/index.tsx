@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { FadeInView, PressableScale } from '../../components/Animate';
 import { Colors, Spacing, Radius, FontSize } from '../../constants/theme';
 
 const features = [
@@ -49,47 +50,52 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* Top Bar */}
-      <View style={styles.topBar}>
-        <View>
-          <Text style={styles.greeting}>{getGreeting()}</Text>
-          <Text style={styles.title}>BlazeCore</Text>
+      <FadeInView distance={8}>
+        <View style={styles.topBar}>
+          <View>
+            <Text style={styles.greeting}>{getGreeting()}</Text>
+            <Text style={styles.title}>BlazeCore</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.profileButton}
+            onPress={() => router.push('/profile')}
+            activeOpacity={0.7}
+          >
+            <MaterialCommunityIcons name="account" size={26} color={Colors.accent} />
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity
-          style={styles.profileButton}
-          onPress={() => router.push('/profile')}
-          activeOpacity={0.7}
-        >
-          <MaterialCommunityIcons name="account" size={26} color={Colors.accent} />
-        </TouchableOpacity>
-      </View>
+      </FadeInView>
 
       {/* Hero Card */}
-      <TouchableOpacity
-        activeOpacity={0.9}
-        onPress={() => router.push('/(tabs)/estimator')}
-      >
-        <LinearGradient
-          colors={[Colors.accent, Colors.accentDark]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.heroCard}
+      <FadeInView delay={80}>
+        <PressableScale
+          scaleTo={0.98}
+          onPress={() => router.push('/(tabs)/estimator')}
         >
-          <View style={styles.heroContent}>
-            <Text style={styles.heroEyebrow}>BUILD SMART. BUILD FAST.</Text>
-            <Text style={styles.heroTitle}>Estimate your{'\n'}construction cost</Text>
-            <View style={styles.heroCta}>
-              <Text style={styles.heroCtaText}>Start Estimating</Text>
-              <MaterialCommunityIcons name="arrow-right" size={16} color={Colors.accentDark} />
+          <LinearGradient
+            colors={[Colors.accent, Colors.accentDark]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.heroCard}
+          >
+            <View style={styles.heroContent}>
+              <Text style={styles.heroEyebrow}>BUILD SMART. BUILD FAST.</Text>
+              <Text style={styles.heroTitle}>Estimate your{'\n'}construction cost</Text>
+              <View style={styles.heroCta}>
+                <Text style={styles.heroCtaText}>Start Estimating</Text>
+                <MaterialCommunityIcons name="arrow-right" size={16} color={Colors.accentDark} />
+              </View>
             </View>
-          </View>
-          <View style={styles.heroIconWrap}>
-            <MaterialCommunityIcons name="home-analytics" size={72} color="rgba(255,255,255,0.35)" />
-          </View>
-        </LinearGradient>
-      </TouchableOpacity>
+            <View style={styles.heroIconWrap}>
+              <MaterialCommunityIcons name="home-analytics" size={72} color="rgba(255,255,255,0.35)" />
+            </View>
+          </LinearGradient>
+        </PressableScale>
+      </FadeInView>
 
       {/* Quick Stats */}
-      <View style={styles.statsRow}>
+      <FadeInView delay={160}>
+        <View style={styles.statsRow}>
         <View style={styles.statCard}>
           <View style={[styles.statIconChip, { backgroundColor: Colors.accentLight + '50' }]}>
             <MaterialCommunityIcons name="hammer-wrench" size={18} color={Colors.accent} />
@@ -111,46 +117,51 @@ export default function HomeScreen() {
           <Text style={styles.statNumber}>0</Text>
           <Text style={styles.statLabel}>Projects</Text>
         </View>
-      </View>
+        </View>
+      </FadeInView>
 
       {/* Features Grid */}
-      <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>Tools</Text>
-        <Text style={styles.sectionSubtitle}>Everything you need for your project</Text>
-      </View>
+      <FadeInView delay={220}>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Tools</Text>
+          <Text style={styles.sectionSubtitle}>Everything you need for your project</Text>
+        </View>
+      </FadeInView>
 
       <View style={styles.featuresGrid}>
         {features.map((feature, index) => (
-          <TouchableOpacity
-            key={index}
-            style={styles.featureCard}
-            onPress={() => router.push(feature.route)}
-            activeOpacity={0.7}
-          >
-            <View style={styles.featureCardTop}>
-              <View style={[styles.cardIconContainer, { backgroundColor: feature.color + '15' }]}>
-                <MaterialCommunityIcons name={feature.icon as any} size={26} color={feature.color} />
+          <FadeInView key={index} delay={260 + index * 70} style={styles.featureCardWrap}>
+            <PressableScale
+              style={styles.featureCard}
+              onPress={() => router.push(feature.route)}
+            >
+              <View style={styles.featureCardTop}>
+                <View style={[styles.cardIconContainer, { backgroundColor: feature.color + '15' }]}>
+                  <MaterialCommunityIcons name={feature.icon as any} size={26} color={feature.color} />
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={20} color={Colors.textMuted} />
               </View>
-              <MaterialCommunityIcons name="chevron-right" size={20} color={Colors.textMuted} />
-            </View>
-            <Text style={styles.cardTitle}>{feature.title}</Text>
-            <Text style={styles.cardDescription}>{feature.description}</Text>
-          </TouchableOpacity>
+              <Text style={styles.cardTitle}>{feature.title}</Text>
+              <Text style={styles.cardDescription}>{feature.description}</Text>
+            </PressableScale>
+          </FadeInView>
         ))}
       </View>
 
       {/* Info Tip */}
-      <View style={styles.tipCard}>
-        <View style={styles.tipIcon}>
-          <MaterialCommunityIcons name="lightbulb-on-outline" size={20} color={Colors.warning} />
+      <FadeInView delay={560}>
+        <View style={styles.tipCard}>
+          <View style={styles.tipIcon}>
+            <MaterialCommunityIcons name="lightbulb-on-outline" size={20} color={Colors.warning} />
+          </View>
+          <View style={styles.tipContent}>
+            <Text style={styles.tipTitle}>Pro Tip</Text>
+            <Text style={styles.tipText}>
+              Start with the Cost Estimator to calculate your project expenses, then track progress with the scheduler.
+            </Text>
+          </View>
         </View>
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>Pro Tip</Text>
-          <Text style={styles.tipText}>
-            Start with the Cost Estimator to calculate your project expenses, then track progress with the scheduler.
-          </Text>
-        </View>
-      </View>
+      </FadeInView>
 
       <View style={{ height: 30 }} />
     </ScrollView>
@@ -307,18 +318,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     gap: Spacing.md,
   },
-  featureCard: {
+  featureCardWrap: {
     width: '47.5%',
+  },
+  featureCard: {
     backgroundColor: Colors.bgCard,
     borderRadius: Radius.lg,
     padding: Spacing.lg,
     borderWidth: 1,
     borderColor: Colors.border,
-    shadowColor: Colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
+    shadowColor: Colors.shadowMd,
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 1,
-    shadowRadius: 6,
-    elevation: 2,
+    shadowRadius: 10,
+    elevation: 3,
   },
   featureCardTop: {
     flexDirection: 'row',

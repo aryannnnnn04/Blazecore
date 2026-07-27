@@ -39,10 +39,6 @@ export default function RootLayout() {
         name="project-details"
         options={{ presentation: 'modal' }}
       />
-      <Stack.Screen
-        name="pdf-export"
-        options={{ presentation: 'modal' }}
-      />
     </Stack>
   );
 }

@@ -15,6 +15,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Button } from 'react-native-paper';
 import { Colors } from '../constants/theme';
 import { downloadPdf } from '../util/pdf';
+import { FadeInView } from '../components/Animate';
 
 interface Material {
   quantity: number;
@@ -135,6 +136,7 @@ export default function PDFExportScreen() {
       ) : (
         <>
           {/* Header */}
+          <FadeInView distance={8}>
           <View style={styles.header}>
             <TouchableOpacity
               style={styles.backButton}
@@ -145,8 +147,10 @@ export default function PDFExportScreen() {
             <Text style={styles.headerTitle}>Project Details</Text>
             <View style={{ width: 28 }} />
           </View>
+          </FadeInView>
 
           {/* Project Preview */}
+          <FadeInView delay={100}>
           <View style={styles.previewSection}>
             <View style={styles.previewCard}>
               <View style={styles.previewHeader}>
@@ -182,13 +186,17 @@ export default function PDFExportScreen() {
               </View>
             </View>
           </View>
+          </FadeInView>
 
           {/* Materials Breakdown */}
           {Object.keys(projectData.materials).length > 0 && (
             <View style={styles.materialsSection}>
-              <Text style={styles.sectionTitle}>Materials Breakdown</Text>
+              <FadeInView delay={180}>
+                <Text style={styles.sectionTitle}>Materials Breakdown</Text>
+              </FadeInView>
               {Object.entries(projectData.materials).map(([key, material], index) => (
-                <View key={index} style={styles.materialItem}>
+                <FadeInView key={index} delay={220 + Math.min(index, 8) * 60} distance={10}>
+                <View style={styles.materialItem}>
                   <View style={styles.materialIcon}>
                     <MaterialCommunityIcons name="package-variant" size={20} color={Colors.accent} />
                   </View>
@@ -201,11 +209,13 @@ export default function PDFExportScreen() {
                     <Text style={styles.materialCostValue}>Rs {material.cost?.toLocaleString() || 'N/A'}</Text>
                   </View>
                 </View>
+                </FadeInView>
               ))}
             </View>
           )}
 
           {/* Action Buttons */}
+          <FadeInView delay={300}>
           <View style={styles.buttonSection}>
             <Button
               mode="contained"
@@ -231,6 +241,7 @@ export default function PDFExportScreen() {
               {shareLoading ? 'Sharing...' : 'Share Project'}
             </Button>
           </View>
+          </FadeInView>
 
           <View style={{ height: 30 }} />
         </>

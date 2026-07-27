@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -7,9 +7,11 @@ import {
   Alert,
   TextInput,
   Text,
+  Animated,
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '../../constants/theme';
+import { FadeInView } from '../../components/Animate';
 
 const initialTasks = [
   { id: '1', name: 'Site Layout (Nishandehi)', completed: false, date: '2025-11-21' },
@@ -41,6 +43,15 @@ export default function SchedulerScreen() {
   const totalTasks = tasks.length;
   const progress = totalTasks > 0 ? completedTasks / totalTasks : 0;
 
+  const progressAnim = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(progressAnim, {
+      toValue: progress,
+      duration: 500,
+      useNativeDriver: false,
+    }).start();
+  }, [progress, progressAnim]);
+
   const handleDeleteTask = (id: string) => {
     Alert.alert('Delete Task', 'Are you sure?', [
       { text: 'Cancel', style: 'cancel' },
@@ -67,7 +78,8 @@ export default function SchedulerScreen() {
     setNewTaskName('');
   };
 
-  const renderTask = ({ item }: { item: (typeof initialTasks)[0] }) => (
+  const renderTask = ({ item, index }: { item: (typeof initialTasks)[0]; index: number }) => (
+    <FadeInView delay={Math.min(index, 8) * 50} distance={10}>
     <View style={styles.taskContainer}>
       <View style={styles.task}>
         <TouchableOpacity
@@ -89,6 +101,7 @@ export default function SchedulerScreen() {
         <MaterialCommunityIcons name="trash-can-outline" color={Colors.error} size={24} />
       </TouchableOpacity>
     </View>
+    </FadeInView>
   );
 
   return (
@@ -120,8 +133,16 @@ export default function SchedulerScreen() {
           </Text>
         </View>
         <View style={styles.progressBarBackground}>
-          <View
-            style={[styles.progressBarFill, { width: `${progress * 100}%` }]}
+          <Animated.View
+            style={[
+              styles.progressBarFill,
+              {
+                width: progressAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0%', '100%'],
+                }),
+              },
+            ]}
           />
         </View>
       </View>
