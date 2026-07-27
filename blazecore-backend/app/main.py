@@ -96,10 +96,14 @@ ADDITIONAL_COSTS = {
 }
 
 # --- Firebase Initialization ---
-CREDENTIAL_PATH = "serviceAccountKey.json"
+import json
 
 try:
-    cred = credentials.Certificate(CREDENTIAL_PATH)
+    raw_cred = os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON")
+    if raw_cred:
+        cred = credentials.Certificate(json.loads(raw_cred))
+    else:
+        cred = credentials.Certificate("serviceAccountKey.json")
     firebase_admin.initialize_app(cred)
     db = firestore.client()
     print("INFO: Firebase Admin SDK initialized successfully.")

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+firebase-admin
+python-dotenv
+fpdf2
+google-genai
+scikit-learn
+pandas
+numpy
+joblib
