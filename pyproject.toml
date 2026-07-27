@@ -1,2 +1,2 @@
 [tool.vercel]
-entrypoint = "blazecore-backend.app.main:app"
+entrypoint = "app.main:app"
